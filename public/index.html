@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PodcastG - AI Podcast Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">Podcast<span class="highlight">G</span></div>
+            <nav>
+                <button class="nav-btn active" data-view="generate">Generate</button>
+                <button class="nav-btn" data-view="record">Live Speech</button>
+                <button class="nav-btn" data-view="episodes">Episodes</button>
+                <button class="nav-btn" data-view="analytics">Analytics</button>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Views will be injected here -->
+            <section id="view-generate" class="view active">
+                <h1>Create Podcast from Text or Link</h1>
+                <div class="input-group">
+                    <input type="url" id="url-input" placeholder="Paste link here (e.g. YouTube, Article)..."
+                        style="padding: 15px; border-radius: 8px; border: 1px solid #333; background: var(--surface); color: white; margin-bottom: 10px;">
+                    <p style="text-align: center; color: #666;">-- OR --</p>
+                    <textarea id="text-input" placeholder="Paste text here..."></textarea>
+                    <button id="generate-btn" class="primary-btn">Generate Podcast</button>
+                </div>
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Generating Audio...</p>
+                </div>
+                <!-- Audio Player Placeholer -->
+                <div id="player-container" class="hidden">
+                    <h2>Preview</h2>
+                    <canvas id="waveform"></canvas>
+                    <audio id="audio-preview" controls></audio>
+                </div>
+            </section>
+
+            <section id="view-record" class="view hidden">
+                <h1>Live Speech & Correction</h1>
+                <div class="record-controls">
+                    <button id="record-btn" class="record-btn">🎙️ Start Recording</button>
+                    <button id="stop-btn" class="record-btn hidden">⏹️ Stop</button>
+                </div>
+                <div id="correction-display" class="hidden">
+                    <div class="split-view">
+                        <div class="box">
+                            <h3>Original</h3>
+                            <p id="original-text"></p>
+                        </div>
+                        <div class="box">
+                            <h3>Corrected</h3>
+                            <p id="corrected-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-episodes" class="view hidden">
+                <h1>My Episodes</h1>
+                <div id="episode-list">
+                    <!-- List items -->
+                </div>
+            </section>
+
+            <section id="view-analytics" class="view hidden">
+                <h1>Analytics</h1>
+                <div class="chart-container">
+                    <!-- Chart placeholders -->
+                    <div class="chart-placeholder">Listener Stats</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="js/app.js?v=2.0"></script>
+</body>
+
+</html>
